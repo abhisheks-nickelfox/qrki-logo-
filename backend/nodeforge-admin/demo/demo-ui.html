@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodeForge Admin - Demo UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .models {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .model-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .model-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .model-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .model-header .count {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .model-body {
+            padding: 1.5rem;
+        }
+        
+        .field-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .field-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .field-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .field-name {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .field-type {
+            color: #667eea;
+            font-size: 0.85rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #667eea;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        
+        .success {
+            background: #efe;
+            color: #3c3;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .data-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        pre {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>🚀 NodeForge Admin - Live Demo</h1>
+            <p>Real-time admin panel connected to demo backend (http://localhost:3000)</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading schema from backend...</p>
+        </div>
+        
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="content" style="display: none;">
+            <div class="stats" id="stats"></div>
+            <div class="models" id="models"></div>
+        </div>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Data</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:3000/api/admin';
+        let schema = {};
+        
+        async function loadSchema() {
+            try {
+                const response = await fetch(`${API_BASE}/schema`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    schema = result.data;
+                    renderUI();
+                } else {
+                    showError('Failed to load schema: ' + result.error);
+                }
+            } catch (error) {
+                showError('Failed to connect to backend: ' + error.message + '. Make sure the demo server is running on http://localhost:3000');
+            }
+        }
+        
+        function showError(message) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').textContent = message;
+        }
+        
+        async function renderUI() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            
+            // Render stats
+            const statsHtml = Object.keys(schema).map(modelName => `
+                <div class="stat-card">
+                    <h3>${modelName}</h3>
+                    <div class="value" id="count-${modelName}">...</div>
+                </div>
+            `).join('');
+            document.getElementById('stats').innerHTML = statsHtml;
+            
+            // Load counts
+            Object.keys(schema).forEach(loadModelCount);
+            
+            // Render model cards
+            const modelsHtml = Object.keys(schema).map(modelName => {
+                const model = schema[modelName];
+                const fields = Object.entries(model.fields).slice(0, 5);
+                
+                return `
+                    <div class="model-card">
+                        <div class="model-header">
+                            <h2>${modelName}</h2>
+                            <div class="count">Click "View Data" to see records</div>
+                        </div>
+                        <div class="model-body">
+                            <ul class="field-list">
+                                ${fields.map(([name, field]) => `
+                                    <li>
+                                        <span class="field-name">${name}</span>
+                                        <span class="field-type">${field.type}</span>
+                                    </li>
+                                `).join('')}
+                                ${Object.keys(model.fields).length > 5 ? `
+                                    <li style="color: #999; font-style: italic;">
+                                        + ${Object.keys(model.fields).length - 5} more fields
+                                    </li>
+                                ` : ''}
+                            </ul>
+                            <div class="actions">
+                                <button class="btn btn-primary" onclick="viewData('${modelName}')">
+                                    View Data
+                                </button>
+                                <button class="btn btn-secondary" onclick="viewSchema('${modelName}')">
+                                    View Schema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('models').innerHTML = modelsHtml;
+        }
+        
+        async function loadModelCount(modelName) {
+            try {
+                const response = await fetch(`${API_BASE}/${modelName}?limit=1`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById(`count-${modelName}`).textContent = result.pagination.total;
+                }
+            } catch (error) {
+                document.getElementById(`count-${modelName}`).textContent = 'Error';
+            }
+        }
+        
+        async function viewData(modelName) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            title.textContent = `${modelName} Data`;
+            body.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading data...</p></div>';
+            modal.classList.add('active');
+            
+            try {
+                const response = await fetch(`${API_BASE}/${modelName}?limit=10`);
+                const result = await response.json();
+                
+                if (result.success && result.data.length > 0) {
+                    const fields = Object.keys(result.data[0]);
+                    
+                    body.innerHTML = `
+                        <p><strong>Showing ${result.data.length} of ${result.pagination.total} records</strong></p>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    ${fields.map(f => `<th>${f}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${result.data.map(row => `
+                                    <tr>
+                                        ${fields.map(f => `<td>${formatValue(row[f])}</td>`).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    body.innerHTML = '<p>No data found. Run <code>npm run seed</code> in the demo directory to populate the database.</p>';
+                }
+            } catch (error) {
+                body.innerHTML = `<div class="error">Failed to load data: ${error.message}</div>`;
+            }
+        }
+        
+        function viewSchema(modelName) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            title.textContent = `${modelName} Schema`;
+            
+            const model = schema[modelName];
+            
+            body.innerHTML = `
+                <h3>Fields</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Nullable</th>
+                            <th>Widget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${Object.entries(model.fields).map(([name, field]) => `
+                            <tr>
+                                <td><strong>${name}</strong></td>
+                                <td>${field.type}</td>
+                                <td>${field.allowNull ? 'Yes' : 'No'}</td>
+                                <td>${field.widget}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                
+                ${Object.keys(model.relations).length > 0 ? `
+                    <h3 style="margin-top: 1.5rem;">Relations</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${Object.entries(model.relations).map(([name, rel]) => `
+                                <tr>
+                                    <td><strong>${name}</strong></td>
+                                    <td>${rel.type}</td>
+                                    <td>${rel.model}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                ` : ''}
+                
+                <h3 style="margin-top: 1.5rem;">Configuration</h3>
+                <pre>${JSON.stringify({
+                    listDisplay: model.listDisplay,
+                    searchFields: model.searchFields,
+                    sortableFields: model.sortableFields,
+                    filterFields: model.filterFields
+                }, null, 2)}</pre>
+            `;
+            
+            modal.classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        function formatValue(value) {
+            if (value === null || value === undefined) return '<em>null</em>';
+            if (typeof value === 'boolean') return value ? 'true' : 'false';
+            if (typeof value === 'object') return JSON.stringify(value);
+            if (typeof value === 'string' && value.length > 50) return value.substring(0, 50) + '...';
+            return value;
+        }
+        
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+        
+        // Load schema on page load
+        loadSchema();
+    </script>
+</body>
+</html>

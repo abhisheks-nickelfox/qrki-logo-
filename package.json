@@ -1,0 +1,34 @@
+{
+  "name": "college-logos-admin",
+  "version": "1.0.0",
+  "description": "College Logos Management System - Admin Panel with NodeForge Framework",
+  "private": true,
+  "scripts": {
+    "setup": "npm run install:all && npm run build:frontend && npm run seed",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install && cd ..",
+    "build:frontend": "cd frontend && npm run build",
+    "seed": "cd backend && npm run seed",
+    "start": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "test": "cd backend && npm run test"
+  },
+  "keywords": [
+    "admin-panel",
+    "college-logos",
+    "nodejs",
+    "react",
+    "express",
+    "sequelize"
+  ],
+  "author": "NodeForge Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhisheks-nickelfox/qrki-logo-.git"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  }
+}

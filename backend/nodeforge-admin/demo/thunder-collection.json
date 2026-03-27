@@ -1,0 +1,355 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "NodeForge Admin Demo",
+  "dateExported": "2026-03-09",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "User",
+      "requests": [
+        {
+          "name": "List Users",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/User?limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Get User",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/User/1",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Create User",
+          "method": "POST",
+          "url": "http://localhost:3000/api/admin/User",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"role\": \"VIEWER\",\n  \"active\": true\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Update User",
+          "method": "PUT",
+          "url": "http://localhost:3000/api/admin/User/1",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"active\": false\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Delete User",
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/admin/User/101",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Search Users",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/User?search=user1",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Filter Users by Role",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/User?filter[role]=ADMIN",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "requests": [
+        {
+          "name": "List Categories",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Category?limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Get Category",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Category/1",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Create Category",
+          "method": "POST",
+          "url": "http://localhost:3000/api/admin/Category",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"name\": \"Test Category\",\n  \"description\": \"A test category\"\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Update Category",
+          "method": "PUT",
+          "url": "http://localhost:3000/api/admin/Category/1",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"description\": \"Updated description\"\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Delete Category",
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/admin/Category/21",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "requests": [
+        {
+          "name": "List Products",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Get Product",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product/1",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Create Product",
+          "method": "POST",
+          "url": "http://localhost:3000/api/admin/Product",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"name\": \"Test Product\",\n  \"sku\": \"TEST-001\",\n  \"description\": \"A test product\",\n  \"price\": 99.99,\n  \"stock\": 100,\n  \"published\": true,\n  \"categoryId\": 1\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Update Product",
+          "method": "PUT",
+          "url": "http://localhost:3000/api/admin/Product/1",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"stock\": 50,\n  \"price\": 89.99\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Delete Product",
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/admin/Product/501",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Search Products",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?search=Product%201",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Filter Published Products",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?filter[published]=true&limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Products with Category",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?include=Category&limit=5",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Filter by Category",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?filter[categoryId]=1&limit=10",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "requests": [
+        {
+          "name": "List Orders",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Get Order",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order/1",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Create Order",
+          "method": "POST",
+          "url": "http://localhost:3000/api/admin/Order",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"orderNumber\": \"ORD-TEST-001\",\n  \"status\": \"PENDING\",\n  \"quantity\": 2,\n  \"totalAmount\": 199.98,\n  \"shippingAddress\": \"123 Test St, Test City, TS 12345\",\n  \"notes\": \"Test order\",\n  \"userId\": 1,\n  \"productId\": 1\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Update Order",
+          "method": "PUT",
+          "url": "http://localhost:3000/api/admin/Order/1",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"status\": \"SHIPPED\"\n}"
+          },
+          "tests": []
+        },
+        {
+          "name": "Delete Order",
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/admin/Order/1001",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Orders with Relations",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?include=User,Product&limit=5",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Filter by Status",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?filter[status]=DELIVERED&limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Search Orders",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?search=ORD-00000001",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Schema & Metadata",
+      "requests": [
+        {
+          "name": "Get Schema",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/schema",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "API Documentation",
+          "method": "GET",
+          "url": "http://localhost:3000/",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Advanced Queries",
+      "requests": [
+        {
+          "name": "Pagination - Page 1",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?limit=20&offset=0",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Pagination - Page 2",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Product?limit=20&offset=20",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Combined Query",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?search=ORD&filter[status]=PENDING&include=User,Product&limit=10",
+          "headers": [],
+          "tests": []
+        },
+        {
+          "name": "Large Dataset",
+          "method": "GET",
+          "url": "http://localhost:3000/api/admin/Order?limit=100",
+          "headers": [],
+          "tests": []
+        }
+      ]
+    }
+  ]
+}

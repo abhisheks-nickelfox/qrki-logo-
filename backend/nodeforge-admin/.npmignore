@@ -1,0 +1,46 @@
+# Test files
+test/
+*.test.js
+coverage/
+
+# Documentation (keep README.md, DOCUMENTATION.md and docs folder for package users)
+*.md
+!README.md
+!LICENSE
+!CHANGELOG.md
+!DOCUMENTATION.md
+!docs/
+
+# Demo and examples (keep examples for package users)
+demo/
+!examples/
+
+# Development files
+.git/
+.gitignore
+.eslintrc.js
+.prettierrc
+nodemon.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build artifacts
+dist/
+build/
